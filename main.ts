@@ -1,7 +1,7 @@
 import{mkdirSync as M,readdirSync as R,readFileSync as F,writeFileSync as W}from'node:fs'
 const{MAKEFUN_INPUT_DIR:I='/input',MAKEFUN_OUTPUT_DIR:O='/output'}=process.env,E=x=>({e:x}),e=v=>v?.e
 function N(v){if(K(v)==0)return v;if(v==null)return 0;if(e(v))return v;if(v===!0||v===!1)return v?1:0;let m=/^ *([+-]?(?:\d+\.?\d*|\.\d+)) *(%?) *$/.exec(v);return m?Number(m[1])*(m[2]?0.01:1):E('#VALUE!')}
-function T(v){if(K(v)==1)return v;if(v==null)return'';if(e(v))return v;if(v===!0||v===!1)return v?'TRUE':'FALSE';return String(+v.toPrecision(15))}
+function T(v){if(K(v)==1)return v;if(v==null)return'';if(e(v))return v;if(v===!0||v===!1)return v?'TRUE':'FALSE';return `${+v.toPrecision(15)}`}
 function B(v){if(v===!0||v===!1)return v;if(e(v))return v;if(v==null)return!1;if(K(v)==0)return v!=0;v=v.toUpperCase();return v=='TRUE'?!0:v=='FALSE'?!1:E('#VALUE!')}
 const K=v=>typeof v=='number'?0:typeof v=='string'?1:2
 function C(a,b){if(a==null&&b==null)return 0;if(a==null)a=K(b)==0?0:K(b)==1?'':!1;else if(b==null)b=K(a)==0?0:K(a)==1?'':!1;let x=K(a),y=K(b);if(x!=y)return x<y?-1:1;if(x==1){a=a.toLowerCase();b=b.toLowerCase()}return a<b?-1:a>b?1:0}
