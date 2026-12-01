@@ -19,7 +19,7 @@ const b=(n,o)=>()=>{let l=n();for(;S[J]&&S[J][0]==4&&o.includes(S[J][1]);)l=[7,S
 const pw=b(pc,'^'),mu=b(pw,'*/'),ad=b(mu,'+-'),cc=b(ad,'&'),D=b(cc,'= <> < > <= >=')
 const P=s=>{S=Q(s);J=0;return D()}
 function cf(s){if(s[0]=="'")return s.slice(1);if(s=='TRUE')return!0;if(s=='FALSE')return!1;if(/^-?\d+(\.\d+)?$/.test(s))return+s;return s}
-function Z(v){if(e(v))return v.e;if(v===!0||v===!1)return v?'TRUE':'FALSE';if(K(v)==1)return JSON.stringify(v);if(v==null)return'0';return String(v||0)}
+function Z(v){if(e(v))return v.e;if(v===!0||v===!1)return v?'TRUE':'FALSE';if(K(v)==1)return JSON.stringify(v);if(v==null)return'0';return `${v||0}`}
 function H(s){
 let A=new Map(),L=[]
 for(let l of s.split('\n')){if(!l)continue;let t=l.indexOf('\t'),p=l.slice(0,t),y=l.slice(t+1),g=+p.slice(1)*32+p.charCodeAt(0)-64;if(y[0]=='='){A.set(g,{a:P(y.slice(1)),z:!1});L.push([g,p])}else A.set(g,{a:null,v:cf(y),z:!1})}
